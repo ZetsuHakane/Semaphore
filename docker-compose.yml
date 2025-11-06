@@ -1,0 +1,32 @@
+services:
+  mysql:
+    restart: unless-stopped
+    image: mysql:8.0
+    hostname: mysql
+    volumes:
+      - semaphore-mysql:/var/lib/mysql
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+      MYSQL_DATABASE: ${SEMAPHORE_DB_USER}
+      MYSQL_USER: ${SEMAPHORE_DB_USER}
+      MYSQL_PASSWORD: ${SEMAPHORE_DB_USER}
+  semaphore:
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    image: semaphoreui/semaphore:latest
+    environment:
+      SEMAPHORE_DB_USER: ${SEMAPHORE_DB_USER}
+      SEMAPHORE_DB_PASS: ${SEMAPHORE_DB_USER}
+      SEMAPHORE_DB_HOST: mysql # for postgres, change to: postgres
+      SEMAPHORE_DB_PORT: ${SEMAPHORE_DB_PORT} # change to 5432 for postgres
+      SEMAPHORE_DB_DIALECT: mysql # for postgres, change to: postgres
+      SEMAPHORE_DB: ${SEMAPHORE_DB_USER}
+      SEMAPHORE_PLAYBOOK_PATH: /tmp/semaphore/
+      SEMAPHORE_ADMIN_PASSWORD: change
+      SEMAPHORE_ADMIN_NAME: admin
+      SEMAPHORE_ADMIN: admin
+    depends_on:
+      - mysql # for postgres, change to: postgres
+volumes:
+  semaphore-mysql: # to use postgres, switch to: semaphore-postgres
