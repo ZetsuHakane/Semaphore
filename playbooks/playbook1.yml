@@ -1,0 +1,12 @@
+- name: Maintenance des serveurs Debian
+  hosts: serveurs
+  become: true
+  
+  tasks:
+
+    - name: Mettre à jour le cache APT
+      apt:
+        update_cache: yes
+      tags: update
+
+  

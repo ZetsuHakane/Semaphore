@@ -1,0 +1,15 @@
+- name: Maintenance des serveurs Debian
+  hosts: serveurs
+  become: true
+
+  tasks:
+
+    - name: Mettre à jour tous les paquets installés
+      apt:
+        upgrade: dist
+      tags: upgrade
+
+    - name: Vérifier l'espace disque
+      command: df -h
+      register: espace_disque
+      tags: disk
